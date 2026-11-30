@@ -52,7 +52,7 @@ public class ClasspathHellDuplicatesChecker {
         Map<String, List<String>> dupes = new HashMap<>();
         // To debug this scanner, use ClassGraph().verbose()
         // We intentionally do not use .classFilesOnly(), or .nonClassFilesOnly(), to check both
-        try (ScanResult scanResult = new ClassGraph().scan()) {
+        try (ScanResult scanResult = new ClassGraph().enableClasspath().enableNonSystemModules().scan()) {
             for (Entry<String, ResourceList> dupe : scanResult.getAllResources().findDuplicatePaths()) {
                 String path = dupe.getKey();
                 if (!isHarmlessDuplicate(path)) {
