@@ -42,11 +42,11 @@ public class ClassPathScanner {
                  new ClassGraph()
                      .enableClassInfo()
                      .enableAnnotationInfo()
-                     .whitelistPackages(prefix)
+                     .acceptPackages(prefix)
                      .scan()) {
             Set<String> duplicateInterfaces = new HashSet<>();
             for (ClassInfo singletonInfo : scanResult.getClassesWithAnnotation(Singleton.class.getName())) {
-                ClassInfoList interfaces = singletonInfo.getInterfaces();
+                ClassInfoList interfaces = singletonInfo.getAllSuperinterfaces();
                 if (interfaces.isEmpty()) {
                     singletons.add(singletonInfo.loadClass());
                 } else {
