@@ -43,7 +43,7 @@ public class LogRule implements TestRule {
     @Override
     // findbugs-slf4j does not understand that a static final String IS a Constant, so SLF4J_FORMAT_SHOULD_BE_CONST
     // findbugs-slf4j cannot understand  what we are doing here with a Logger variable instead of class field, so:
-    @SuppressFBWarnings({ "SLF4J_FORMAT_SHOULD_BE_CONST", "SLF4J_LOGGER_SHOULD_BE_PRIVATE" })
+    @SuppressFBWarnings("SLF4J_LOGGER_SHOULD_BE_PRIVATE")
     public Statement apply(Statement statement, Description description) {
         Logger testLog = LoggerFactory.getLogger(description.getTestClass());
         return new Statement() {
